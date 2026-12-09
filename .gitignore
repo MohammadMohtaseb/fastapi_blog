@@ -1,0 +1,27 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Local databases and user uploads
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+/media/*
+!/media/.gitkeep
+
+# Local configuration and private credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
