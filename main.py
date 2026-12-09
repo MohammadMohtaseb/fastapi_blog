@@ -26,7 +26,7 @@ templates = Jinja2Templates(directory="templates")
 
 @app.get("/", include_in_schema=False, name="home")
 @app.get("/posts", include_in_schema=False, name="posts")
-ش def home(request: Request, db: Annotated[Session, Depends(get_db)]):
+def home(request: Request, db: Annotated[Session, Depends(get_db)]):
     result = db.execute(select(models.Post))
     posts = result.scalars().all()
     return templates.TemplateResponse(
@@ -245,7 +245,7 @@ def update_post_full(
 
     if post_data.user_id != post.user_id:
         result = db.execute(select(models.User).where(models.User.id == post_data.user_id),
-                            )
+                            ) 
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="User not found",
@@ -272,7 +272,7 @@ def update_post_partial(
             status_code=status.HTTP_404_NOT_FOUND, detail="Post not found"
         )
 
-
+    
 
     update_data = post_data.model_dump(exclude_unset=True)
     for field, value in update_data.items():
@@ -292,7 +292,7 @@ def delete_post(post_id: int, db: Annotated[Session, Depends(get_db)]):
         )
     db.delete(post)
     db.commit()
-
+    
 @app.exception_handler(StarletteHTTPException)
 def general_http_exception_handler(request: Request, exception: StarletteHTTPException):
     message = (
